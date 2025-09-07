@@ -1,0 +1,187 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: #f5f5f5;
+    overflow: hidden;
+}
+
+.excel-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: #2c3e50;
+    border-bottom: 2px solid #1a252f;
+}
+
+.toolbar button {
+    padding: 6px 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.toolbar button:hover {
+    background: #2980b9;
+}
+
+.formula-bar {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    gap: 12px;
+}
+
+.cell-reference {
+    font-weight: bold;
+    min-width: 60px;
+    text-align: center;
+    padding: 4px 8px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.formula-input {
+    flex: 1;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.grid-container {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    background: white;
+    outline: none;
+}
+
+.grid-header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.grid-corner {
+    width: 60px;
+    height: 30px;
+    background: #e9ecef;
+    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.grid-col-header {
+    width: 100px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #dee2e6;
+    font-weight: bold;
+    font-size: 13px;
+    color: #495057;
+    background: #f8f9fa;
+}
+
+.grid-body {
+    display: flex;
+}
+
+.grid-row-headers {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background: #f8f9fa;
+}
+
+.grid-row-header {
+    width: 60px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: bold;
+    font-size: 13px;
+    color: #495057;
+    background: #f8f9fa;
+}
+
+.grid-cells {
+    flex: 1;
+}
+
+.grid-row {
+    display: flex;
+}
+
+.grid-cell {
+    width: 100px;
+    height: 25px;
+    border-right: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    cursor: cell;
+    position: relative;
+    background: white;
+    transition: background-color 0.1s;
+}
+
+.grid-cell:hover {
+    background: #f8f9fa;
+}
+
+.grid-cell.selected {
+    outline: 2px solid #3498db;
+    outline-offset: -1px;
+    background: #e3f2fd;
+    z-index: 1;
+}
+
+.grid-cell.editing {
+    padding: 0;
+}
+
+.cell-value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+}
+
+.cell-editor {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 2px 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: white;
+}
